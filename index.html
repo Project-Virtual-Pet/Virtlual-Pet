@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Virtual Pet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="stage">
+
+  <!-- 3. ЗАГРУЗКА после вибору поні  (index.html#loading) -->
+  <section id="loading" class="screen">
+    <h1 class="script big">Завантаження</h1>
+    <img class="fly" src="images/ponies/pinkie-fly.png" alt="Пінкі летить">
+    <span id="loadPercent">0%</span>
+    <div class="loadbar"><i id="loadfill"></i></div>
+  </section>
+
+  <!-- 1. СТАРТ — ПЕРШИЙ КАДР, показується при відкритті сайту (index.html#start) -->
+  <section id="start" class="screen active">
+    <h1 class="script big title">My Virtual Pet</h1>
+    <a class="btn play" id="playBtn" href="#universe">Play</a>
+    <img class="duo" src="images/characters/start-characters.png" alt="Персонажі">
+  </section>
+
+  <!-- 2. ВИБІР СВІТУ: поні або феї Winx  (index.html#universe) -->
+  <section id="universe" class="screen">
+    <h2 class="script who">Обери, за кого ти граєш</h2>
+    <div class="worlds">
+      <a class="world" id="worldPony" href="#select">
+        <img src="images/ui/universe-pony.png" alt="Поні">
+        <span>Поні</span>
+      </a>
+      <a class="world" id="worldWinx" href="winx.html">
+        <img src="images/winx/bloom_fairy.png" alt="Феї Winx">
+        <span>Феї Winx</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. ВИБІР ПОНІ  (index.html#select) -->
+  <section id="select" class="screen">
+    <!-- Блискітки (анімація) -->
+    <span class="sp sp1">✦</span><span class="sp sp2">✦</span><span class="sp sp3">✧</span>
+    <span class="sp sp4">✦</span><span class="sp sp5">✧</span><span class="sp sp6">✦</span>
+    <a class="menu" href="#universe" title="Назад">←</a>
+    <img class="logo" src="images/ui/logo-mlp.png" alt="My Little Pony">
+    <div class="ribbon">Обери свого поні</div>
+    <button class="arrow left" id="prev">‹</button>
+    <div class="cards" id="cards">
+      <div class="card selected" data-pony="twilight"><img src="images/ponies/twilight.png" alt=""><span>Твайлайт Спаркл</span></div>
+      <div class="card" data-pony="rainbow"><img src="images/ponies/rainbow.png" alt=""><span>Рейнбоу Деш</span></div>
+      <div class="card" data-pony="pinkie"><img src="images/ponies/pinkie.png" alt=""><span>Пінкі Пай</span></div>
+      <div class="card" data-pony="rarity"><img src="images/ponies/rarity.png" alt=""><span>Реріті</span></div>
+      <div class="card" data-pony="fluttershy"><img src="images/ponies/fluttershy.png" alt=""><span>Флаттершай</span></div>
+      <div class="card" data-pony="applejack"><img src="images/ponies/applejack.png" alt=""><span>Еплджек</span></div>
+    </div>
+    <button class="arrow right" id="next">›</button>
+    <a class="btn choose" id="chooseBtn" href="#loading">Обрати ›</a>
+  </section>
+
+  <!-- 4. ІНТЕРАКТИВНИЙ ІНТЕРФЕЙС ДОГЛЯДУ ЗА ПОНІ -->
+  <section id="house" class="screen">
+    <div class="pony-game-layout">
+      <section class="pony-stage-card">
+        <div class="pony-stats-strip" aria-label="Показники поні">
+          <button class="pony-stat-item" type="button" data-stat="food" title="Відкрити їжу">
+            <span class="pony-stat-label">🍎 Ситість</span><b id="value-food">80%</b>
+            <span class="pony-stat-track"><i id="bar-food"></i></span>
+          </button>
+          <button class="pony-stat-item" type="button" data-stat="water" title="Відкрити пиття">
+            <span class="pony-stat-label">🥤 Вода</span><b id="value-water">60%</b>
+            <span class="pony-stat-track"><i id="bar-water"></i></span>
+          </button>
+          <button class="pony-stat-item" type="button" data-stat="clean" title="Відкрити догляд">
+            <span class="pony-stat-label">🧼 Чистота</span><b id="value-clean">45%</b>
+            <span class="pony-stat-track"><i id="bar-clean"></i></span>
+          </button>
+          <button class="pony-stat-item" type="button" data-stat="energy" title="Відкрити спальню">
+            <span class="pony-stat-label">🌙 Сон</span><b id="value-energy">40%</b>
+            <span class="pony-stat-track"><i id="bar-energy"></i></span>
+          </button>
+          <button class="pony-stat-item" type="button" data-stat="mood" title="Погратися з поні">
+            <span class="pony-stat-label">😊 Настрій</span><b id="value-mood">65%</b>
+            <span class="pony-stat-track"><i id="bar-mood"></i></span>
+          </button>
+        </div>
+
+        <div id="ponyScene" class="pony-scene">
+          <div class="pony-scene-topline">
+            <a class="menu" id="menu" href="#select" title="Змінити поні">←</a>
+            <div class="pony-room-badge" id="roomname">Вітальня</div>
+
+          </div>
+          <div class="pony-art-wrap" aria-live="polite">
+            <img class="pony-art" id="pony" src="images/ponies/twilight.png" alt="Твайлайт Спаркл">
+            <div class="pony-art-name" id="ponyArtName">Твайлайт Спаркл</div>
+          </div>
+          <div class="bubble show" id="bubble">Привіт! Рада тебе бачити! 💜</div>
+        </div>
+
+        <nav class="pony-room-toolbar" aria-label="Розділи догляду">
+          <button class="pony-room-btn active" type="button" data-tab="living">🏠 Вітальня</button>
+          <button class="pony-room-btn" type="button" data-tab="food">🍎 Їжа</button>
+          <button class="pony-room-btn" type="button" data-tab="drink">🥤 Пиття</button>
+          <button class="pony-room-btn" type="button" data-tab="care">🧼 Догляд</button>
+          <button class="pony-room-btn" type="button" data-tab="sleep">🌙 Спальня</button>
+        </nav>
+
+        <div id="ponyActionTray" class="pony-action-tray"></div>
+      </section>
+
+      <aside class="pony-side-panel">
+        <div class="pony-panel-head">
+          <h3 id="ponyPanelTitle">Догляд: Твайлайт Спаркл</h3>
+          <span class="pony-progress-pill" id="ponyProgress">0 / 5</span>
+        </div>
+        <p class="pony-panel-caption">Щоденні потреби поні</p>
+        <ul class="pony-task-list" id="ponyTaskList"></ul>
+        <div class="pony-switcher-wrap">
+          <div class="pony-switcher-title">Обери поні</div>
+          <div class="pony-switcher" id="ponySwitcher"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>

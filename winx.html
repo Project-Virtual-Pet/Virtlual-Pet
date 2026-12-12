@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Winx Virtual Pet — Обери свою фею</title>
+<link rel="stylesheet" href="css/winx.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-badge">✨</div>
+        <h1>Winx Virtual Pet</h1>
+      </div>
+      <div class="top-actions">
+        <button id="btnBackSelect" class="btn-pill hidden" type="button">← Усі феї</button>
+        <button id="btnSparkle" class="btn-pill primary hidden" type="button">✨ Магія феї</button>
+      </div>
+    </header>
+
+    <!-- Екран 1: Вибір феї -->
+    <main id="selectScreen" class="select-screen">
+      <div class="select-hero">
+        <h2>Обери свою фею Winx</h2>
+        <p>Усі 6 фей одразу в крилатому образі — обирай героїню та проходь її інтерактивний сценарій догляду.</p>
+      </div>
+      <section id="fairyGrid" class="fairy-grid"></section>
+    </main>
+
+    <!-- Екран 2: Інтерактивна гра догляду за феєю -->
+    <main id="gameScreen" class="game-layout hidden">
+      <section class="stage-card">
+        <div class="stats-strip">
+          <div class="stat-item">
+            <div class="stat-label"><span>🍕 Ситість</span><span id="valHunger">65%</span></div>
+            <div class="stat-track"><div id="barHunger" class="stat-fill hunger" style="width:65%"></div></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label"><span>🥤 Пиття</span><span id="valThirst">70%</span></div>
+            <div class="stat-track"><div id="barThirst" class="stat-fill thirst" style="width:70%"></div></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label"><span>🧼 Чистота</span><span id="valClean">60%</span></div>
+            <div class="stat-track"><div id="barClean" class="stat-fill clean" style="width:60%"></div></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label"><span>🌙 Сон</span><span id="valEnergy">75%</span></div>
+            <div class="stat-track"><div id="barEnergy" class="stat-fill energy" style="width:75%"></div></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label"><span>😊 Настрій</span><span id="valMood">65%</span></div>
+            <div class="stat-track"><div id="barMood" class="stat-fill mood" style="width:65%"></div></div>
+          </div>
+        </div>
+
+        <div id="sceneViewport" class="scene-viewport" title="Натисни на кімнату для ефекту магії">
+          <img id="sceneImg" class="scene-img" src="" alt="Кімната феї">
+          <img id="fairySprite" class="fairy-sprite-overlay hidden" src="" alt="Фея на локації">
+          <div id="sceneOverlayTint" class="scene-overlay-tint"></div>
+          <div id="roomBadge" class="room-badge">🏠 Вітальня</div>
+          <div id="outfitBadge" class="outfit-badge">✨ Образ феї</div>
+          <div id="fxLayer" class="fx-layer"></div>
+          <div id="speechBubble" class="speech-bubble">Привіт! Подбай про мене сьогодні ✨</div>
+        </div>
+
+        <nav class="room-toolbar" aria-label="Кімнати та дії">
+          <button class="room-btn active" data-room="living" type="button">🏠 Вітальня</button>
+          <button class="room-btn" data-room="food" type="button">🍰 Їжа</button>
+          <button class="room-btn" data-room="drink" type="button">🥤 Пиття</button>
+          <button class="room-btn" data-room="wardrobe" type="button">👗 Гардероб</button>
+          <button class="room-btn" data-room="bath" type="button">🛁 Ванна</button>
+          <button class="room-btn" data-room="sleep" type="button">🌙 Спальня</button>
+        </nav>
+
+        <div id="actionTray" class="action-tray"></div>
+      </section>
+
+      <aside class="scenario-panel">
+        <div class="scenario-head">
+          <h3 id="scenarioTitle">Сценарій феї</h3>
+          <span id="scenarioProgress" class="progress-pill">0 / 6</span>
+        </div>
+        <ul id="scenarioList" class="scenario-list"></ul>
+        <div class="quick-switcher" id="quickSwitcher"></div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="js/winx.js"></script>
+</body>
+</html>
